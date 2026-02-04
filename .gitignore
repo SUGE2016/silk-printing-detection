@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+
+# 权重文件
+weights/*.pth
+weights/*.pt
+
+# DINOv2本地代码（从缓存复制的）
+dinov2/
+
+# 特征库
+feature_db/*.json
+
+# 数据（按需添加）
+data/standard*/
+data/sample*.png
+data/sample*.jpg
+data/*.tif
+
+# 输出
+output_*/
+checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# 系统
+.DS_Store
+Thumbs.db

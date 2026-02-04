@@ -1,0 +1,45 @@
+# 丝印检测系统配置
+
+# 模型配置
+model:
+  backbone: "dinov2_vits14"  # DINOv2-Small
+  feature_dim: 384           # DINOv2-Small输出维度
+  projection_dim: 256        # 投影后的特征维度（可选）
+  use_projection: true       # 是否使用投影头
+  freeze_backbone: true      # 是否冻结backbone
+  # 本地权重路径（如果设置则从本地加载，否则在线下载）
+  local_weights_path: "weights/dinov2_vits14_pretrain.pth"
+
+# 训练配置
+train:
+  batch_size: 32
+  num_epochs: 50
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  margin: 0.3               # Triplet Loss margin
+  num_workers: 4
+
+# 数据增强配置
+augmentation:
+  # 模拟低质量图像
+  downscale_prob: 0.5
+  downscale_range: [0.25, 0.5]
+  brightness_range: [0.5, 1.5]
+  contrast_range: [0.5, 1.5]
+  noise_prob: 0.3
+  noise_var_limit: [10, 50]
+  blur_prob: 0.3
+  blur_limit: [3, 7]
+
+# 推理配置
+inference:
+  image_size: 224
+  threshold: 0.5            # 相似度阈值
+  top_k: 5                  # 检索返回数量
+  preprocess:
+    clahe: false            # 关闭CLAHE
+    to_grayscale: true      # 转灰度（丝印图像更适合）
+
+# 特征库配置
+feature_db:
+  path: "feature_db/features.json"
